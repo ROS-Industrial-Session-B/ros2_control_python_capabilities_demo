@@ -22,6 +22,7 @@ setup(
     entry_points={
         'console_scripts': [
             'send_trajectory = ros2_control_python_capabilities_demo.send_trajectory:main',
+            'safe_send_trajectory = ros2_control_python_capabilities_demo.safe_send_trajectory:main',
             'send_forward_command = ros2_control_python_capabilities_demo.send_forward_command:main',
         ],
     },
