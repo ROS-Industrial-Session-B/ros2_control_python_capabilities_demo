@@ -1,0 +1,29 @@
+name: ros2_control_python_capabilities_demo
+
+services:
+  demo:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        - USERNAME
+        - USER_UID
+        - USER_GID
+    init: true
+    uts: host
+    network_mode: host
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      XAUTHORITY: /tmp/container.xauth
+      QT_X11_NO_MITSHM: "1"
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
+    volumes:
+      - ..:/workspace/src/ros2_control_python_capabilities_demo
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - type: bind
+        source: ${XAUTHORITY:-${HOME}/.Xauthority}
+        target: /tmp/container.xauth
+        read_only: true
+        bind:
+          create_host_path: false
